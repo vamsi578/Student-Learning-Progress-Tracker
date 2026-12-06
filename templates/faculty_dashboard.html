@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Faculty Dashboard</h1>
+<p class="muted">Record marks, attendance and feedback for a student.</p>
+<section class="panel">
+<h2>Record student progress</h2>
+{% if not students or not subjects %}
+<p>Create at least one student and one subject before recording progress.</p>
+{% else %}
+<form method="post" action="{{ url_for('record_progress') }}" class="form-grid">
+  <label>Student<select name="student_id" required>{% for s in students %}<option value="{{ s.id }}">{{ s.name }} ({{ s.email }})</option>{% endfor %}</select></label>
+  <label>Subject<select name="subject_id" required>{% for s in subjects %}<option value="{{ s.id }}">{{ s.name }} · {{ s.code }}</option>{% endfor %}</select></label>
+  <label>Internal marks<input type="number" name="internal" min="0" step="0.5" required></label>
+  <label>Assignment marks<input type="number" name="assignment" min="0" step="0.5" required></label>
+  <label>Exam marks<input type="number" name="exam" min="0" step="0.5" required></label>
+  <label>Maximum total marks<input type="number" name="max_marks" min="1" step="0.5" value="100" required></label>
+  <label>Total classes<input type="number" name="total_classes" min="0" required></label>
+  <label>Classes attended<input type="number" name="attended_classes" min="0" required></label>
+  <label class="wide">Feedback<textarea name="feedback" rows="3" placeholder="Feedback and improvement suggestions"></textarea></label>
+  <div class="wide"><button type="submit">Save progress</button></div>
+</form>
+{% endif %}
+</section>
+<section class="panel">
+<h2>Available subjects</h2>
+<ul>{% for s in subjects %}<li>{{ s.name }} ({{ s.code }})</li>{% else %}<li>No subjects created.</li>{% endfor %}</ul>
+</section>
+{% endblock %}

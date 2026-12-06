@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Manage Users</h1>
+<section class="panel">
+<h2>Create a user</h2>
+<form method="post" class="form-grid">
+  <label>Full name<input name="name" required></label>
+  <label>Email<input type="email" name="email" required></label>
+  <label>Password (minimum 6 characters)<input type="password" name="password" minlength="6" required></label>
+  <label>Role<select name="role"><option value="student">Student</option><option value="faculty">Faculty</option><option value="admin">Administrator</option></select></label>
+  <div class="wide"><button type="submit">Create user</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Existing users</h2>
+<div class="table-wrap"><table><tr><th>Name</th><th>Email</th><th>Role</th></tr>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role|title }}</td></tr>{% endfor %}
+</table></div>
+</section>
+{% endblock %}

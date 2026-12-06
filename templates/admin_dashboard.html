@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Administrator Dashboard</h1>
+<p class="muted">Manage the users and subjects in the tracker.</p>
+<div class="stats">
+  <div class="stat"><span>Students</span><strong>{{ stats.students }}</strong></div>
+  <div class="stat"><span>Faculty</span><strong>{{ stats.faculty }}</strong></div>
+  <div class="stat"><span>Subjects</span><strong>{{ stats.subjects }}</strong></div>
+</div>
+<div class="actions">
+  <a class="button" href="{{ url_for('manage_users') }}">Manage users</a>
+  <a class="button secondary" href="{{ url_for('manage_subjects') }}">Manage subjects</a>
+  <a class="button secondary" href="{{ url_for('reports') }}">View reports</a>
+</div>
+{% endblock %}

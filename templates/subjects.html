@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Manage Subjects</h1>
+<section class="panel">
+<h2>Add a subject</h2>
+<form method="post" class="form-grid">
+  <label>Subject name<input name="name" required></label>
+  <label>Subject code<input name="code" required></label>
+  <label class="wide">Assigned faculty<select name="faculty_id"><option value="">Not assigned</option>{% for f in faculty %}<option value="{{ f.id }}">{{ f.name }}</option>{% endfor %}</select></label>
+  <div class="wide"><button type="submit">Add subject</button></div>
+</form>
+</section>
+<section class="panel"><h2>Subjects</h2>
+<ul>{% for s in subjects %}<li>{{ s.name }} ({{ s.code }}) — {{ s.faculty_name or "Unassigned" }}</li>{% else %}<li>No subjects added.</li>{% endfor %}</ul>
+</section>
+{% endblock %}

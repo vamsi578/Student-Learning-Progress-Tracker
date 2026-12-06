@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Progress Reports</h1>
+<section class="panel table-wrap">
+<table>
+<tr><th>Student</th><th>Subject</th><th>Marks</th><th>Progress</th><th>Attendance</th><th>Feedback</th></tr>
+{% for r in rows %}
+{% set obtained = r.internal + r.assignment + r.exam %}
+{% set percent = (obtained / r.max_marks * 100) if r.max_marks else 0 %}
+{% set attendance_percent = (r.attended_classes / r.total_classes * 100) if r.total_classes else 0 %}
+<tr>
+<td>{{ r.student }}</td><td>{{ r.subject }}</td>
+<td>{{ obtained }}/{{ r.max_marks }}</td>
+<td>{{ "%.1f"|format(percent) }}%</td>
+<td>{{ "%.1f"|format(attendance_percent) }}%</td>
+<td>{{ r.feedback }}</td>
+</tr>
+{% else %}<tr><td colspan="6">No reports available.</td></tr>{% endfor %}
+</table>
+</section>
+{% endblock %}

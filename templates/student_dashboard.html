@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Learning Progress</h1>
+<p class="muted">Subject-wise marks, attendance and faculty feedback.</p>
+{% for r in rows %}
+{% set obtained = (r.internal or 0) + (r.assignment or 0) + (r.exam or 0) %}
+{% set percent = (obtained / r.max_marks * 100) if r.max_marks else 0 %}
+{% set attendance_percent = (r.attended_classes / r.total_classes * 100) if r.total_classes else 0 %}
+<section class="panel">
+  <h2>{{ r.subject }}</h2>
+  <div class="progress-line"><span>Marks progress</span><strong>{{ "%.1f"|format(percent) }}%</strong></div>
+  <div class="bar"><span style="width: {{ [percent,100]|min }}%"></span></div>
+  <p>Internal: {{ r.internal or 0 }} · Assignment: {{ r.assignment or 0 }} · Exam: {{ r.exam or 0 }} · Total: {{ obtained }}/{{ r.max_marks or 0 }}</p>
+  <p>Attendance: {{ "%.1f"|format(attendance_percent) }}% ({{ r.attended_classes or 0 }}/{{ r.total_classes or 0 }} classes)</p>
+  <p><strong>Faculty feedback:</strong> {{ r.feedback or "No feedback recorded yet." }}</p>
+</section>
+{% else %}
+<div class="panel">No progress records are available yet. Please check again after your faculty records marks and attendance.</div>
+{% endfor %}
+{% endblock %}
